@@ -6,7 +6,7 @@ The 3D models of mediaOrquestator are made today by a Python container (`docker/
 
 ## What Changes
 
-- A library `StableFast3D.Net` (.NET 8 + TorchSharp) that ports the model, stage by stage, with parity tests against fixtures made once by the Python reference (Stable Fast 3D at commit `ff21fc4`, inside `mediaorquestator/model3d:1`).
+- A library `StableFast3D.Net` (.NET 10 + TorchSharp) that ports the model, stage by stage, with parity tests against fixtures made once by the Python reference (Stable Fast 3D at commit `ff21fc4`, inside `mediaorquestator/model3d:1`).
 - The service `StableFast3D.Service` (already scaffolded with the whole HTTP contract of `docker/model3d/server.py` and an engine that is not ported yet) gets its real engine, so it answers every call with the same shapes and the same finish of the model (upright, origin at the base, at most 500,000 triangles, colours).
 - Weights are read as they are in `models/model3d` (nothing is downloaded and nothing is copied into the repository); the Python is confined to `tools/`, inside the reference container.
 - **Not ported:** Training, illumination estimation (`estimate_illumination` is off in the container), remeshing with `pynanoinstantmeshes` (`remesh: none` is what the container uses), the Metal baker (`baker_kernel.mm`).
