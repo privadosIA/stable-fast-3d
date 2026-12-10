@@ -12,7 +12,7 @@ C# port (.NET 10 + [TorchSharp](https://github.com/dotnet/TorchSharp)) of [Stabl
 |---|---|---|
 | Library | `src/StableFast3D.Net/` | the whole model: picture, cut-out, network, surface, UV unwrapping, texture bake and `.glb` (see below); `ModelGenerator` is the entry point |
 | HTTP service | `src/StableFast3D.Service/` | `GET /health`, `GET /engines`, `POST /generate`, `GET /jobs/{id}`, `GET /jobs/{id}/model`, `DELETE /jobs/{id}`, Swagger UI at `/docs`; **the same interface as the Python container** (`docker/model3d/server.py` of Veritmo), see [`docs/http-service.md`](docs/http-service.md) |
-| Tests | `tests/StableFast3D.Net.Tests/` | xUnit, 187 tests: parity with the golden run stage by stage, the service in process and the real engine; those that need the weights (`SF3D_CKPT`), the fixtures or a card are skipped, saying why, when they are not there |
+| Tests | `tests/StableFast3D.Net.Tests/` | xUnit, 187 tests: parity with the golden run stage by stage, the service in process and the real engine; those that need the weights (`SF3D_CKPT`, with `SF3D_DEVICE` set to `cpu` or `cuda`: there is no silent default), the fixtures or a card are skipped, saying why, when they are not there |
 | Tools | `tools/` | the golden run (Python only inside the reference container, to make the fixtures once), the manifest of the fixtures and the check of the `.glb` with the orchestrator's own validator |
 
 ## What it ports

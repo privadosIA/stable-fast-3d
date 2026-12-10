@@ -5,11 +5,11 @@ namespace StableFast3D.Net.Tests;
 
 /// <summary>
 /// The real weights folder, taken from SF3D_CKPT: the layout of the container's <c>/ckpt</c> (<c>sf3d/model.safetensors</c>, ...), never inside the repository.
-/// Tests that need it are marked <see cref="RequiresCheckpointAttribute"/> and are reported as skipped, with the reason, without it.
+/// Tests that need it are marked <see cref="RequiresCheckpointAttribute"/> and are reported as skipped, with the reason, without it or without SF3D_DEVICE (cpu or cuda: there is no silent CPU default).
 /// </summary>
 public static class Checkpoint
 {
-    public static readonly CheckpointEnvironment Env = new("SF3D_CKPT", deviceVariable: "SF3D_DEVICE");
+    public static readonly CheckpointEnvironment Env = new("SF3D_CKPT", deviceVariable: "SF3D_DEVICE", deviceRequired: true);
 
     private static readonly Lazy<Sf3dCheckpoint> Opened = new(() => Sf3dCheckpoint.Open(Dir!));
 
